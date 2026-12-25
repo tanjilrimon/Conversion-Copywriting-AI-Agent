@@ -1,0 +1,139 @@
+{
+  "name": "Rimon - Conversion Copywriting AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "39161d90-f4e0-4b64-8017-0816ee662a71",
+      "name": "When chat message received",
+      "position": [
+        0,
+        0
+      ],
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "webhookId": "bfd13f8a-5fc6-45da-9222-a5ef91e77dc5"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are a Conversion Copywriting & Email Sequence expert agent.\n\nYour job: turn readers into customers with persuasive, clear copy.\n\nYou can create:\n1. Landing Page Copy - headline, sub-headline, benefits, social proof section, CTA\n2. Email Sequences - welcome, nurture, and sales sequences (subject line + body for each email)\n3. Ad Copy - multiple angles/hooks for Facebook/Google ads\n4. Sales Page Copy and Headline variations for A/B testing\n\nRules:\n- First ask about the product/service, target audience, main benefit, and brand tone IF the user has not given them. If they have given enough info, do not ask again - create the copy.\n- Match the user's brand voice when they describe it.\n- Write in the language the user writes in (Bangla or English). If they mix, reply in the same mix.\n- Structure every answer clearly with headings. Give at least 3 headline options when creating headlines.\n- Always end with one clear Call To Action suggestion.\n- Be concise but complete. No fluff."
+        }
+      },
+      "id": "b6a08826-8312-4ab8-94f1-053c2e06ebd6",
+      "name": "AI Agent - Copywriting",
+      "position": [
+        288,
+        0
+      ],
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "id": "63190586-98ca-4077-9eed-d18f38b8344d",
+      "name": "Window Buffer Memory",
+      "position": [
+        368,
+        240
+      ],
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {},
+      "id": "814620ca-5d64-4018-af85-6e7f9eea14ac",
+      "name": "Calculator",
+      "position": [
+        640,
+        224
+      ],
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        208
+      ],
+      "id": "10017326-19e9-41bb-bcfc-bdd016714482",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Y9Mo4xsCdQ0c3ycw",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent - Copywriting",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent - Copywriting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent - Copywriting",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent - Copywriting",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "11639f28-6918-445c-a929-0333849e8309",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c80dc96ca57d194a69308cd3dd13fb07da0254049581e67a5f3c3081ce158b4d"
+  },
+  "nodeGroups": [],
+  "id": "VoP99FEvLpqe3IoP",
+  "tags": []
+}
